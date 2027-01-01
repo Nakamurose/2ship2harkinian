@@ -14,5 +14,6 @@ jobs:
         with:
           version: 4.0.9
       - run: echo 'set(OpusFile_FOUND TRUE)' > CMake/FindOpusFile.cmake
-      - run: emcmake cmake -S . -B build-web -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PROJECT_2s2h_INCLUDE="$PWD/web.cmake"
+      - run: |
+          emcmake cmake -S . -B build-web -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PROJECT_2s2h_INCLUDE="$PWD/web.cmake" > cfg.log 2>&1 || { grep -A8 "CMake Error" cfg.log | head -n 40; exit 1; }
       - run: cmake --build build-web --target 2ship -- -k 0
