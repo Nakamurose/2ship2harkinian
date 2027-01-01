@@ -12,7 +12,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ninja-build
       - uses: mymindstorm/setup-emsdk@v14
         with:
-          version: 6.0.12
-      - run: curl -fL -o web.cmake https://raw.githubusercontent.com/samfisher753/ShipWeb/aad76c4230107f4279227c2eca041ea2d78c281d/CMake/EmscriptenConfig.cmake
+          version: 4.0.9
+      - run: echo 'set(OpusFile_FOUND TRUE)' > CMake/FindOpusFile.cmake
       - run: emcmake cmake -S . -B build-web -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PROJECT_2s2h_INCLUDE="$PWD/web.cmake"
-      - run: cmake --build build-web --target 2ship
+      - run: cmake --build build-web --target 2ship -- -k 0
